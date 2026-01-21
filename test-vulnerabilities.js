@@ -21,7 +21,7 @@ const config = {
   token: "ghp_xxxxxxxxxxxxxxxxxxxx",
   secret: "my_secret_value"
 };
-
+   
 // 2. SQL Injection - Sequelize
 async function getUserByIdUnsafe(userId) {
   const sequelize = new Sequelize('sqlite::memory:');
