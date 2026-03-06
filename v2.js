@@ -3,8 +3,6 @@ const { Sequelize } = require('sequelize');
 const mongoose = require('mongoose');
 const prisma = new PrismaClient();
 
-//
-const API_KEY = "sk_live_51H2xxxxxxxxxxxxxxxxxxx";
 
 
 async function getUserByIdUnsafe(userId) {
