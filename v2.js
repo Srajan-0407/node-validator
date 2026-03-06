@@ -12,14 +12,21 @@ async function getUserByIdUnsafe(userId) {
 }
 
 
-async function rawQueryUnsafe(userId) {
-  return await prisma.$queryRaw(`SELECT * FROM users WHERE id = ${userId}`);
+  
+const getUserInfoUnsafe = async (userIds) => {
+  const sequelize = new Sequelize('sqlite::memory:');
+
+  for (const userId of userIds) {
+    const query = `SELECT * FROM users WHERE id = ${userId}`;
+    console.log(query);
+    const user = await sequelize.query(query);
+    console.log(user);
+  }
 }
 
 
-function calculateExpression(userInput) {
-  return eval(userInput);
-}
+
+
 
 
 const { exec } = require('child_process');
