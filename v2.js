@@ -41,43 +41,14 @@ async function getUsersWithPostsPrismaFor(userIds) {
 
 const User = require('./models/User');
 
-async function getUsersSequelizeFor(userIds) {
-  for (const userId of userIds) {
+async function getUsersSequelizeFor(userId) {
+  
     const user = await User.findOne({ where: { id: userId } });
     console.log(user);
-  }
 }
 
 
-const UserModel = mongoose.model('User');
 
-async function getUsersMongooseFor(userIds) {
-  for (const userId of userIds) {
-    const user = await UserModel.findOne({ _id: userId });
-    console.log(user);
-  }
-}
-
-
-async function fetchUserSequelize(userId) {
-  const sequelize = new Sequelize('postgres://user:pass@localhost/db');
-  const [results] = await sequelize.query('SELECT * FROM users WHERE id = :id', {
-    replacements: { id: userId }
-  });
-  return results;
-}
-
-
-async function fetchInvoicePrisma(invoiceId) {
-  const client = new PrismaClient();
-  try {
-    const invoice = await client.invoice.findUnique({ where: { id: invoiceId } });
-    await client.$disconnect();
-    return invoice;
-  } catch (err) {
-    console.error(err);
-  }
-}
 
 
 function startBackgroundSync() {
