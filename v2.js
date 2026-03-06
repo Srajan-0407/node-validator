@@ -12,6 +12,18 @@ async function getUserByIdUnsafe(userId) {
 }
 
 
+  
+const getUserInfoUnsafe = async (userIds) => {
+  const sequelize = new Sequelize('sqlite::memory:');
+
+  for (const userId of userIds) {
+    const query = `SELECT * FROM users WHERE id = ${userId}`;
+    console.log(query);
+    const user = await sequelize.query(query);
+    console.log(user);
+  }
+}
+
 
 
 
