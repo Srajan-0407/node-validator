@@ -12,14 +12,9 @@ async function getUserByIdUnsafe(userId) {
 }
 
 
-async function rawQueryUnsafe(userId) {
-  return await prisma.$queryRaw(`SELECT * FROM users WHERE id = ${userId}`);
-}
 
 
-function calculateExpression(userInput) {
-  return eval(userInput);
-}
+
 
 
 const { exec } = require('child_process');
